@@ -1,0 +1,376 @@
+/* ==========================================================================
+   North Star Bakery — Touchstone 3 Stylesheet (styles.css)
+   Palette: Warm Cream (#fbf7f0), Deep Espresso (#241914), Hearth Rust (#8f3d1d)
+   Fonts: Georgia (headings & legends) + System Sans-Serif (body & UI)
+   ========================================================================== */
+
+:root {
+  --color-bg: #fbf7f0;
+  --color-surface: #ffffff;
+  --color-ink: #241914;
+  --color-muted: #524137;
+  --color-accent: #8f3d1d;
+  --color-accent-hover: #6c2c13;
+  --color-border: #dfd2be;
+
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.25rem;
+  --radius: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+}
+
+/* Skip Link */
+a[href="#main-content"] {
+  position: absolute;
+  left: -9999px;
+}
+
+a[href="#main-content"]:focus {
+  position: static;
+  display: inline-block;
+  margin: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: var(--radius);
+}
+
+/* Typography & Hierarchy */
+h1,
+h2,
+h3,
+legend {
+  font-family: var(--font-heading);
+  line-height: 1.25;
+  margin-top: 0;
+  color: var(--color-ink);
+}
+
+h1 {
+  font-size: 1.85rem;
+  margin-bottom: var(--space-xs);
+}
+
+h2 {
+  font-size: 1.35rem;
+  margin-bottom: var(--space-xs);
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-xs);
+}
+
+p,
+ul {
+  margin-top: 0;
+  margin-bottom: var(--space-sm);
+}
+
+p,
+li {
+  color: var(--color-muted);
+}
+
+ul {
+  padding-left: var(--space-md);
+}
+
+li {
+  margin-bottom: var(--space-xs);
+}
+
+li strong {
+  color: var(--color-ink);
+}
+
+/* Links & Focus States */
+a {
+  color: var(--color-accent);
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Media Elements */
+img,
+picture img,
+video,
+audio {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+header img {
+  margin: 0 auto var(--space-sm);
+  border-radius: var(--radius);
+}
+
+main img,
+picture img {
+  margin: var(--space-sm) 0;
+  border-radius: var(--radius);
+}
+
+figure {
+  margin: var(--space-md) 0;
+  padding: var(--space-sm);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+figure img {
+  margin-top: 0;
+}
+
+figcaption {
+  margin-top: var(--space-xs);
+  font-size: 0.925rem;
+  font-style: italic;
+}
+
+video,
+audio {
+  margin-bottom: var(--space-md);
+}
+
+/* Header & Navigation (Flexbox) */
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-md) var(--space-sm);
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+header > p {
+  max-width: 58ch;
+  margin-bottom: var(--space-md);
+}
+
+nav[aria-label="Primary Navigation"] ul,
+nav[aria-label="Footer Navigation"] ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+
+nav[aria-label="Primary Navigation"] a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+}
+
+nav[aria-label="Primary Navigation"] a:hover,
+nav[aria-label="Primary Navigation"] a[aria-current="page"] {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
+/* Main Content (Mobile-First Flexbox) */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-md) var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+section {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+}
+
+/* Pre-Order & Inquiry Form (contact.html) */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+fieldset {
+  margin: 0;
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-bg);
+}
+
+legend {
+  font-weight: 700;
+  padding: 0 var(--space-xs);
+}
+
+label {
+  display: inline-block;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-bottom: 0.25rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-ink);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius);
+}
+
+textarea {
+  min-height: 110px;
+}
+
+button[type="submit"] {
+  min-height: 44px;
+  padding: 0.7rem 1.4rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-bg);
+  background-color: var(--color-accent);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+button[type="submit"]:hover {
+  background-color: var(--color-accent-hover);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: var(--space-lg) var(--space-sm);
+  background-color: var(--color-ink);
+  color: var(--color-bg);
+}
+
+footer p {
+  margin-bottom: var(--space-xs);
+  color: var(--color-bg);
+}
+
+footer p:last-child {
+  margin-bottom: 0;
+  font-size: 0.9rem;
+}
+
+nav[aria-label="Footer Navigation"] {
+  margin: var(--space-sm) 0;
+}
+
+nav[aria-label="Footer Navigation"] a {
+  color: var(--color-bg);
+  padding: 0.25rem 0.5rem;
+}
+
+/* Tablet & Desktop Breakpoint */
+@media (min-width: 768px) {
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  main {
+    padding: var(--space-lg) var(--space-md);
+    gap: var(--space-lg);
+  }
+
+  section {
+    padding: var(--space-lg);
+  }
+
+  body.home-page main,
+  body.products-page main,
+  body.about-page main {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  body.home-page main > section,
+  body.products-page main > section,
+  body.about-page main > section {
+    flex: 1 1 45%;
+  }
+
+  body.home-page main > section:first-of-type {
+    flex: 1 1 100%;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="date"],
+  select,
+  textarea {
+    max-width: 600px;
+  }
+}
+
+/* Respect Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
